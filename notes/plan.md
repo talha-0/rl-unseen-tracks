@@ -20,7 +20,7 @@ Stack: Python 3.9+, numpy (simulator), PyTorch (network), Pillow and ffmpeg (vis
 
 ## Tasks
 
-- [ ] 1. `rl/track.py`: `make_track(track_id, width=8.0, mirror=False) -> Track`. Tests: same id gives the same track; tightest radius at least 10 m; no overlapping lanes; mirrored track turns the other way.
+- [x] 1. `rl/track.py`: `make_track(track_id, width=8.0, mirror=False) -> Track`. Tests: same id gives the same track; tightest radius at least 10 m; no overlapping lanes; mirrored track turns the other way.
 - [ ] 2. `rl/env.py`: `Cars(tracks, n_cars, seed)` with `reset()`, `sense()`, `step(actions)`. Tests: sensor distances on a known circle; checkpoint reward; wrap at the start line; crash scores -5 once.
 - [ ] 3. `rl/policy.py`, `rl/learn.py`: `make_net()`, `reward_to_go(rewards, crashed, gamma)`, `train(track_ids, seed, cfg)`. Tests: returns stop at a crash; cut-off returns are masked; training improves one easy track.
 - [ ] 4. `tune.py`: settings tried on validation tracks only, all logged to `results/tuning.csv`. Freeze the settings.
