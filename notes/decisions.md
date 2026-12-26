@@ -26,3 +26,5 @@ What was decided, when, and why. Newest at the bottom.
 | 2026-12-26 | Show the finished count on screen for longer in the crowd scene | The first version showed 0 almost the whole time, which was misleading |
 | 2026-12-26 | Test the browser car against the Python car | 96 laps, same outcome and same number of steps on each |
 | 2026-12-26 | Compile the sensor code | About 4 times faster training with the same results, which made 30 seeds practical |
+| 2026-12-26 | Let people draw their own track on the page | The project asks what happens on unseen tracks, and nothing is less seen than one a visitor just drew |
+| 2026-12-26 | Smooth drawings to the training tracks' limits, refuse loops that cross or are too small | A bend tighter than the car can turn would make every driver fail and say nothing about learning. Drawn tracks are not counted in the results |

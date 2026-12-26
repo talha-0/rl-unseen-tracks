@@ -2,6 +2,8 @@
 
 A small neural network learns to steer a car by trial and error. Nobody tells it when to turn: it gets a point for each new checkpoint and loses five for hitting a wall. That demo is common, so this repo asks the next question: what happens on a track it has never seen, and does training on more tracks help?
 
+The page lets you put the trained networks on the test tracks, or draw your own track and watch them drive it. It is in `docs/` and needs no server: open `docs/index.html`.
+
 ![A one-track car hitting the wall on a new track that a 50-track car finishes](media/figures/6_new_track.png)
 
 ## Results
