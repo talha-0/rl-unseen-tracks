@@ -39,7 +39,7 @@
   .row button { font:inherit; font-weight:600; padding:8px 14px; min-height:40px; border-radius:999px; border:2px solid var(--ink); background:#fff; color:var(--ink); cursor:pointer; }
   .row button[aria-pressed=true] { background:var(--ink); color:#fff; }
   .row label { display:flex; gap:6px; align-items:center; min-height:40px; padding:0 6px; }
-  #stat { text-align:center; min-height:58px; margin-top:10px; font-size:16px; color:var(--soft); }
+  #stat { text-align:center; min-height:58px; margin-top:10px; font-size:15px; color:var(--soft); }
   .note { font-size:15px; color:var(--muted); }
   .figs { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
   .figs img { width:100%; height:auto; border-radius:14px; border:1px solid var(--line); display:block; }
@@ -70,14 +70,14 @@
     <div class="row" id="who"></div>
     <div class="row" id="tracks"></div>
     <div class="row"><label><input type="checkbox" id="mirror"> mirrored</label><label><input type="checkbox" id="narrow"> 6 m wide</label></div>
-    <div id="stat" aria-live="polite"></div>
+    <div id="stat"></div>
   </div>
   <p class="note">These are the saved weights of training seed {{SHOW}}, running in your browser. The one-track network here is
   1 of 3 in {{SEEDS}} that never learned right turns, picked because it shows the problem. Most one-track networks did fine.
   Try it on its own track first, then on a new one.</p>
 
   <h2 id="results">What the test showed</h2>
-  <p>{{SEEDS}} networks for each row, each trained on its own tracks, all with the same amount of driving ({{DECISIONS}} million decisions).
+  <p>{{SEEDS}} networks for each training setup, each with its own tracks, all with the same amount of driving ({{DECISIONS}} million decisions).
   Then 100 new tracks, the same 100 mirrored, and the same 100 narrowed from 8 m to 6 m.</p>
   <div class="scroll"><table>
     <tr><th>Driver</th><th class="n">New tracks</th><th class="n">Mirrored</th><th class="n">Narrower</th></tr>
@@ -149,8 +149,8 @@ function draw() {
   g.save(); g.translate(view.x(car.x), view.y(car.y)); g.rotate(-car.h); const s = view.s * 1.5;
   g.fillStyle = col; g.strokeStyle = "#fff"; g.lineWidth = 3; g.beginPath(); g.rect(-1.3 * s, -.72 * s, 2.6 * s, 1.44 * s); g.fill(); g.stroke(); g.restore();
   const share = Math.max(0, Math.min(100, Math.floor(100 * car.progress / t.length)));
-  let s1 = "sees " + d.map((v, i) => ["left", "ahead", "right"][i] + " " + v.toFixed(1) + " m").join(", ");
-  let s2 = p ? "chances: " + p.map((v, i) => NAMES[i] + " " + Math.round(100 * v) + "%").join(", ") : "rule says: " + NAMES[choice()];
+  let s1 = "Metres: " + d.map((v, i) => ["left", "ahead", "right"][i] + " " + v.toFixed(1)).join(", ");
+  let s2 = p ? "Picks: " + p.map((v, i) => NAMES[i] + " " + Math.round(100 * v) + "%").join(", ") : "Picks: " + NAMES[choice()];
   document.getElementById("stat").innerHTML = car.state === "driving" ? s1 + "<br>" + s2 :
     "<b style='color:" + col + "'>" + (bad ? "Hit the wall after " + share + "% of the lap" : "Finished the lap") + "</b>";
 }

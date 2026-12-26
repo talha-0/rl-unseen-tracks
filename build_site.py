@@ -83,7 +83,7 @@ def main():
         "50 tracks), against %.2f m for the fixed rule. Points come from checkpoints and crashes, so nothing rewards leaving room. "
         "The 50-track networks did worst here, but the difference from one track is uncertain (95%% interval %.0f to %+.0f laps of 100).</p>"
         % (offs[1], offs[5], offs[50], an["rule"]["mean_offset"], lo, hi),
-        "<p><b>A simple rule beat them all.</b> Turning to whichever side has more room finished every lap on all three tests, with no training.</p>"]
+        "<p><b>A simple rule matched or beat them all.</b> Turning to whichever side has more room finished every lap on all three tests, with no training.</p>"]
     fill = {"REPO": REPO, "SITE": SITE, "NETS": str(3 * seeds), "SEEDS": str(seeds), "SHOW": str(Z.SHOW),
             "DECISIONS": "%.1f" % (cfg["cars"] * cfg["steps"] * cfg["updates"] / 1e6), "ROWS": "\n".join(rows),
             "FINDINGS": "\n".join("  " + f for f in findings),
