@@ -25,7 +25,7 @@ Stack: Python 3.9+, numpy (simulator), PyTorch (network), Pillow and ffmpeg (vis
 - [x] 3. `rl/policy.py`, `rl/learn.py`: `make_net()`, `reward_to_go(rewards, crashed, gamma)`, `train(track_ids, seed, cfg)`. Tests: returns stop at a crash; cut-off returns are masked; training improves one easy track.
 - [x] 4. `tune.py`: settings tried on validation tracks only, all logged to `results/tuning.csv`. Freeze the settings.
 - [x] 5. `run_experiments.py`, `summarize.py`: all setups, baselines and test sets to `results/`.
-- [ ] 6. `render_figures.py`: sensors, network, checkpoints, one corner rewound, learning curves, results.
-- [ ] 7. `render_video.py`: vertical video and thumbnail from the saved runs.
+- [x] 6. `render_figures.py`: sensors, network, checkpoints, one corner rewound, learning curves, results.
+- [x] 7. `render_video.py`: vertical video and thumbnail from the saved runs.
 - [ ] 8. `build_site.py`: page with the video, results and the trained car driving in the browser. Compare the browser and Python runs.
 - [ ] 9. README, final decision log, post draft with every number traced to a results file.
