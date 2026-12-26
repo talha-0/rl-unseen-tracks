@@ -74,7 +74,8 @@
   </div>
   <p class="note">These are the saved weights of training seed {{SHOW}}, running in your browser. The one-track network here is
   1 of 3 in {{SEEDS}} that never learned right turns, picked because it shows the problem. Most one-track networks did fine.
-  Try it on its own track first, then on a new one.</p>
+  Try it on its own track first, then on a new one. Or draw your own: the page smooths your loop until the car can physically take
+  every bend, with the same limits as the training tracks. Drawn tracks are for playing and are not part of the results below.</p>
 
   <h2 id="results">What the test showed</h2>
   <p>{{SEEDS}} networks for each training setup, each with its own tracks, all with the same amount of driving ({{DECISIONS}} million decisions).
@@ -118,10 +119,16 @@ const D = {{DATA}};
 const C = D.car, cv = document.getElementById("cv"), g = cv.getContext("2d");
 const DRIVERS = [["1", "Trained on 1 track"], ["5", "Trained on 5"], ["50", "Trained on 50"], ["rule", "Fixed rule"]];
 const COL = ["#0a8c84", "#d69e14", "#3460aa"], NAMES = ["left", "straight", "right"];
-let who = "1", ti = 0, t, car, d, p, view, endAt = 0;
+const DRAW = -1;                          // the "Draw your own" choice
+let who = "1", ti = 0, own = null, pen = null, drawing = false, message = "", t, car, d, p, view, endAt = 0;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function askForDrawing(why) {
+  drawing = true; pen = null; message = why || ""; cv.style.touchAction = "none"; cv.style.cursor = "crosshair";
+}
 function reset() {
-  t = buildTrack(D.tracks[ti].center, document.getElementById("narrow").checked ? 6 : 8, document.getElementById("mirror").checked);
+  drawing = false; cv.style.touchAction = ""; cv.style.cursor = "";
+  if (ti === DRAW && !own) return askForDrawing();
+  t = buildTrack(ti === DRAW ? own : D.tracks[ti].center, document.getElementById("narrow").checked ? 6 : 8, document.getElementById("mirror").checked);
   car = newCar(t); look();
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   for (const q of t.left.concat(t.right)) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
@@ -132,8 +139,21 @@ function look() { d = sense(t, car, C); p = who === "rule" ? null : think(D.nets
 function choice() { return p ? p.indexOf(Math.max(...p)) : rule(d, D.threshold); }
 function tick() { step(t, car, choice(), C); if (car.state === "driving") look(); else endAt = performance.now(); }
 function path(pts, close) { g.beginPath(); pts.forEach((q, i) => g[i ? "lineTo" : "moveTo"](view.x(q[0]), view.y(q[1]))); if (close) g.closePath(); }
+const METRE = 10;                         // canvas pixels per metre while drawing
+function drawPen() {
+  g.lineJoin = g.lineCap = "round";
+  if (pen && pen.length > 1) {
+    g.beginPath(); pen.forEach((q, i) => g[i ? "lineTo" : "moveTo"](q[0] * METRE, cv.height - q[1] * METRE));
+    g.strokeStyle = "#46525a"; g.lineWidth = 8 * METRE; g.stroke(); g.strokeStyle = "#fff"; g.lineWidth = 3; g.stroke();
+  } else {
+    g.fillStyle = "#3c464c"; g.textAlign = "center"; g.font = "600 44px Avenir Next, Segoe UI, Arial, sans-serif";
+    g.fillText("Draw a loop here", cv.width / 2, cv.height / 2);
+  }
+  document.getElementById("stat").textContent = pen ? "Let go to close the loop" : message || "Use a finger or the mouse. The car drives in the direction you draw.";
+}
 function draw() {
   g.fillStyle = "#f4efe6"; g.fillRect(0, 0, cv.width, cv.height);
+  if (drawing) return drawPen();
   g.beginPath();
   for (const w of [t.left, t.right]) { w.forEach((q, i) => g[i ? "lineTo" : "moveTo"](view.x(q[0]), view.y(q[1]))); g.closePath(); }
   g.fillStyle = "#46525a"; g.fill("evenodd");
@@ -160,13 +180,24 @@ function buttons(id, items, get, set) {
   const paint = () => all.forEach(([v, b]) => b.setAttribute("aria-pressed", v === get())); paint();
 }
 buttons("who", DRIVERS, () => who, v => who = v);
-buttons("tracks", D.tracks.map((q, i) => [i, i ? "New track " + i : "One it trained on"]), () => ti, v => ti = v);
+buttons("tracks", D.tracks.map((q, i) => [i, i ? "New track " + i : "One it trained on"]).concat([[DRAW, "Draw your own"]]),
+  () => ti, v => { ti = v; if (v === DRAW) own = null; });
+const spot = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * cv.width / METRE, (1 - (e.clientY - b.top) / b.height) * cv.height / METRE]; };
+cv.onpointerdown = e => { if (drawing) { e.preventDefault(); cv.setPointerCapture(e.pointerId); pen = [spot(e)]; } };
+cv.onpointermove = e => { if (drawing && pen) { const q = spot(e), l = pen[pen.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) > .8) pen.push(q); } };
+cv.onpointerup = () => {
+  if (!drawing || !pen) return;
+  const made = trackFromDrawing(pen, D.track);
+  if (made.error) return askForDrawing(made.error);
+  own = made.center; reset();
+};
+cv.onpointercancel = () => { if (drawing) askForDrawing(); };
 for (const id of ["mirror", "narrow"]) document.getElementById(id).onchange = reset;
 let acc = 0, prev = performance.now();
 function frame(now) {
   acc += Math.min(.1, (now - prev) / 1000) * (still ? 1 : 2); prev = now;
-  while (acc >= C.dt) { acc -= C.dt; if (car.state === "driving") tick(); }
-  if (car.state !== "driving" && now - endAt > 2500) reset();
+  while (acc >= C.dt) { acc -= C.dt; if (!drawing && car.state === "driving") tick(); }
+  if (!drawing && car.state !== "driving" && now - endAt > 2500) reset();
   draw(); requestAnimationFrame(frame);
 }
 reset(); requestAnimationFrame(frame);
