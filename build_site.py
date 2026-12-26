@@ -84,8 +84,17 @@ def main():
         "The 50-track networks did worst here, but the difference from one track is uncertain (95%% interval %.0f to %+.0f laps of 100).</p>"
         % (offs[1], offs[5], offs[50], an["rule"]["mean_offset"], lo, hi),
         "<p><b>A simple rule matched or beat them all.</b> Turning to whichever side has more room finished every lap on all three tests, with no training.</p>"]
+    mid = json.load(open("results/middle.json"))
+    cols = (("8 m road", "width 8 noise 0"), ("6 m", "width 6 noise 0"), ("5 m", "width 5 noise 0"), ("4 m", "width 4 noise 0"),
+            ("Error 1 m", "width 8 noise 1"), ("Error 3 m", "width 8 noise 3"))
+    mrows = ["    <tr><th>Driver</th>%s</tr>" % "".join('<th class="n">%s</th>' % c for c, _ in cols)]
+    for key, name in (("1", "Trained on 1 track"), ("5", "Trained on 5 tracks"), ("50", "Trained on 50 tracks"), ("rule", "Fixed rule"), ("middle", "Stay in the middle")):
+        q = mid["results"][key]
+        mrows.append("    <tr><td>%s</td>%s</tr>" % (name, "".join('<td class="n">%s%%</td>' % pct(q[c]["finished"] / q[c]["laps"]) for _, c in cols)))
+    assert mid["chosen"]["damping"] == 0, "the page describes the driver without damping"
     fill = {"REPO": REPO, "SITE": SITE, "NETS": str(3 * seeds), "SEEDS": str(seeds), "SHOW": str(Z.SHOW),
-            "DECISIONS": "%.1f" % (cfg["cars"] * cfg["steps"] * cfg["updates"] / 1e6), "ROWS": "\n".join(rows),
+            "DECISIONS": "%.1f" % (cfg["cars"] * cfg["steps"] * cfg["updates"] / 1e6), "ROWS": "\n".join(rows), "MIDDLE": "\n".join(mrows), "MID_T": "%g" % mid["chosen"]["threshold"],
+            "MID_OFF": "%.2f" % mid["results"]["middle"]["width 8 noise 0"]["offset"],
             "FINDINGS": "\n".join("  " + f for f in findings),
             "FIGS": "\n".join('    <a href="%s.png"><img src="%s.png" alt="%s" width="1080" height="1350" loading="lazy"></a>' % (f, f, a) for f, a in FIGS),
             "CODE": html.escape("\n".join(Z.source("rl/learn.py", "points = (points - points.mean())", "opt.step()"))),

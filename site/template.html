@@ -74,8 +74,8 @@
   </div>
   <p class="note">These are the saved weights of training seed {{SHOW}}, running in your browser. The one-track network here is
   1 of 3 in {{SEEDS}} that never learned right turns, picked because it shows the problem. Most one-track networks did fine.
-  Try it on its own track first, then on a new one. Or draw your own: the page smooths your loop until the car can physically take
-  every bend, with the same limits as the training tracks. Drawn tracks are for playing and are not part of the results below.</p>
+  Try it on its own track first, then on a new one. Or draw your own. The road follows your line and is rounded only where the car could not physically turn (the thin orange line is
+  your drawing). Drawn tracks can have tighter bends than any training track, and they are not part of the results below.</p>
 
   <h2 id="results">What the test showed</h2>
   <p>{{SEEDS}} networks for each training setup, each with its own tracks, all with the same amount of driving ({{DECISIONS}} million decisions).
@@ -86,6 +86,17 @@
   </table></div>
   <p class="note">Share of laps finished without touching a wall, taking the network's most likely action.</p>
 {{FINDINGS}}
+
+  <h2 id="middle">Do you need learning for this?</h2>
+  <p><b>No.</b> I gave a driver with no learning one job: stay in the middle. It sees the same three distances and turns toward the
+  side with more room until left and right are within {{MID_T}} m of each other. Then I made the test harder for everyone.</p>
+  <div class="scroll"><table>
+{{MIDDLE}}
+  </table></div>
+  <p class="note">Share of laps finished on the 100 test tracks. Sensor error is a random error added to every distance, on the 8 m road.</p>
+  <p>It stays {{MID_OFF}} m from the middle on average. The networks drift about 1.5 m, so they run out of road when it narrows. There is no
+  camera here either: the car is handed exact distances. Learning or computer vision would start to matter when those distances have to be
+  worked out from an image, or when nobody can write the rule down. This page does not test that.</p>
 
   <h2>What it is made of</h2>
   <div class="figs">
@@ -117,10 +128,10 @@
 <script>
 const D = {{DATA}};
 const C = D.car, cv = document.getElementById("cv"), g = cv.getContext("2d");
-const DRIVERS = [["1", "Trained on 1 track"], ["5", "Trained on 5"], ["50", "Trained on 50"], ["rule", "Fixed rule"]];
+const DRIVERS = [["1", "Trained on 1 track"], ["5", "Trained on 5"], ["50", "Trained on 50"], ["rule", "Fixed rule"], ["middle", "Stay in the middle"]];
 const COL = ["#0a8c84", "#d69e14", "#3460aa"], NAMES = ["left", "straight", "right"];
 const DRAW = -1;                          // the "Draw your own" choice
-let who = "1", ti = 0, own = null, pen = null, drawing = false, message = "", t, car, d, p, view, endAt = 0;
+let who = "1", ti = 0, own = null, sketch = null, pen = null, drawing = false, message = "", t, car, d, p, view, endAt = 0;
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function askForDrawing(why) {
   drawing = true; pen = null; message = why || ""; cv.style.touchAction = "none"; cv.style.cursor = "crosshair";
@@ -135,11 +146,11 @@ function reset() {
   const s = Math.min(cv.width / (x1 - x0 + 10), cv.height / (y1 - y0 + 10));
   view = { s, x: q => cv.width / 2 + (q - (x0 + x1) / 2) * s, y: q => cv.height / 2 - (q - (y0 + y1) / 2) * s };
 }
-function look() { d = sense(t, car, C); p = who === "rule" ? null : think(D.nets[who], d, C); }
-function choice() { return p ? p.indexOf(Math.max(...p)) : rule(d, D.threshold); }
+function look() { d = sense(t, car, C); p = !D.nets[who] ? null : think(D.nets[who], d, C); }
+function choice() { return p ? p.indexOf(Math.max(...p)) : rule(d, who === "middle" ? D.middle : D.threshold); }
 function tick() { step(t, car, choice(), C); if (car.state === "driving") look(); else endAt = performance.now(); }
 function path(pts, close) { g.beginPath(); pts.forEach((q, i) => g[i ? "lineTo" : "moveTo"](view.x(q[0]), view.y(q[1]))); if (close) g.closePath(); }
-const METRE = 10;                         // canvas pixels per metre while drawing
+const METRE = 6;                          // canvas pixels per metre while drawing
 function drawPen() {
   g.lineJoin = g.lineCap = "round";
   if (pen && pen.length > 1) {
@@ -159,6 +170,7 @@ function draw() {
   g.fillStyle = "#46525a"; g.fill("evenodd");
   g.strokeStyle = "#18222a"; g.lineWidth = 5; for (const w of [t.left, t.right]) { path(w, true); g.stroke(); }
   path([t.left[0], t.right[0]]); g.strokeStyle = "#fff"; g.lineWidth = 9; g.setLineDash([9, 9]); g.stroke(); g.setLineDash([]);
+  if (ti === DRAW && sketch && !document.getElementById("mirror").checked) { path(sketch); g.strokeStyle = "rgba(226,84,44,.75)"; g.lineWidth = 2.5; g.stroke(); }
   const bad = car.state === "crashed", col = bad ? "#e2542c" : "#0a8c84";
   path(car.trail); g.strokeStyle = bad ? "#e2542c" : "#5cc4bb"; g.lineWidth = 5; g.stroke();
   if (car.state === "driving") [Math.PI / 4, 0, -Math.PI / 4].forEach((a, i) => {
@@ -189,13 +201,13 @@ cv.onpointerup = () => {
   if (!drawing || !pen) return;
   const made = trackFromDrawing(pen, D.track);
   if (made.error) return askForDrawing(made.error);
-  own = made.center; reset();
+  own = made.center; sketch = pen.concat([pen[0]]); reset();
 };
 cv.onpointercancel = () => { if (drawing) askForDrawing(); };
 for (const id of ["mirror", "narrow"]) document.getElementById(id).onchange = reset;
 let acc = 0, prev = performance.now();
 function frame(now) {
-  acc += Math.min(.1, (now - prev) / 1000) * (still ? 1 : 2); prev = now;
+  acc += Math.min(.1, (now - prev) / 1000) * (still ? 1 : 2) * Math.max(1, t ? t.length / 300 : 1); prev = now;
   while (acc >= C.dt) { acc -= C.dt; if (!drawing && car.state === "driving") tick(); }
   if (!drawing && car.state !== "driving" && now - endAt > 2500) reset();
   draw(); requestAnimationFrame(frame);
