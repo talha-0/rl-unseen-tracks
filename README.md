@@ -2,7 +2,7 @@
 
 A small neural network learns to steer a car by trial and error. Nobody tells it when to turn: it gets a point for each new checkpoint and loses five for hitting a wall. That demo is common, so this repo asks the next question: what happens on a track it has never seen, and does training on more tracks help?
 
-The page lets you put the trained networks on the test tracks, or draw your own track and watch them drive it. It is in `docs/` and needs no server: open `docs/index.html`.
+The page lets you put the trained networks on the test tracks, or draw your own track and watch them drive it. The road follows your drawing and is rounded only where the car could not turn. It is in `docs/` and needs no server: open `docs/index.html`.
 
 ![A one-track car hitting the wall on a new track that a 50-track car finishes](media/figures/6_new_track.png)
 
@@ -27,6 +27,22 @@ What I take from this:
 - **The task does not need learning.** The fixed rule finished everything. The interesting part is what the training did and did not pick up.
 
 The full tables, including actions sampled from the network instead of the most likely one, are in [results/summary.md](results/summary.md). With sampled actions the narrow road results are much worse (5% to 20%).
+
+## Do you need learning for this?
+
+No. A driver with no learning and one job, stay in the middle, beats every network. It sees the same three distances and turns toward the side with more room until left and right are within 1.5 m of each other ([rl/middle.py](rl/middle.py), tuned on the validation tracks). Laps finished on the 100 test tracks:
+
+| | 8 m road | 6 m | 5 m | 4 m | sensor error 1 m | sensor error 3 m |
+|---|---|---|---|---|---|---|
+| Trained on 1 track | 92.1% | 63.2% | 10.4% | 0.0% | 91.4% | 66.8% |
+| Trained on 5 tracks | 100.0% | 67.6% | 6.7% | 0.0% | 99.9% | 72.1% |
+| Trained on 50 tracks | 100.0% | 42.8% | 1.8% | 0.0% | 99.9% | 61.2% |
+| Fixed rule (threshold 3 m) | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| Stay in the middle (threshold 1.5 m) | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+
+Sensor error is random error added to every distance on the 8 m road. The middle driver stays 0.15 m from the centre on average, the networks about 1.5 m. Full table: [results/middle.md](results/middle.md), made by `compare_middle.py`.
+
+So for this problem, with exact distances handed to the car, a two-line rule is the right tool and machine learning is not. There is also no computer vision here: nothing is read from an image. Learning would start to matter if the distances had to be worked out from a camera, or if nobody could write the rule down. This repo does not test that.
 
 ## How it works
 
@@ -75,6 +91,7 @@ python3 -m venv .venv
 | Train and test all 90 networks (about 5 minutes on an M4 Pro) | `.venv/bin/python run_experiments.py` |
 | Result tables | `.venv/bin/python summarize.py` |
 | Why some failed | `.venv/bin/python analyze.py` |
+| Networks against the stay-in-the-middle driver | `.venv/bin/python compare_middle.py` |
 | Figures | `.venv/bin/python render_figures.py` |
 | Video and thumbnail | `.venv/bin/python render_video.py` |
 | Web page | `.venv/bin/python build_site.py` |

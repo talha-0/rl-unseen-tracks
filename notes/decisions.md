@@ -28,3 +28,8 @@ What was decided, when, and why. Newest at the bottom.
 | 2026-12-26 | Compile the sensor code | About 4 times faster training with the same results, which made 30 seeds practical |
 | 2026-12-26 | Let people draw their own track on the page | The project asks what happens on unseen tracks, and nothing is less seen than one a visitor just drew |
 | 2026-12-26 | Smooth drawings to the training tracks' limits, refuse loops that cross or are too small | A bend tighter than the car can turn would make every driver fail and say nothing about learning. Drawn tracks are not counted in the results |
+| 2026-12-26 | Drawn tracks follow the drawing: round only the bends the car cannot take (7.5 m, the car needs 6.7 m), then nudge the road back toward the line | The first version smoothed the whole loop until every bend was 10 m, which turned a spiky sketch into a blob. A real sketch is now a test |
+| 2026-12-26 | Bigger drawing area, 200 m wide instead of 120 m | A finger sketch has detail that an 8 m road cannot show on a small map |
+| 2026-12-26 | Add a stay-in-the-middle driver with no learning, tuned on validation tracks only | To answer plainly whether this problem needs learning. Damping was tried and not needed |
+| 2026-12-26 | Test everyone on roads down to 4 m and with sensor error up to 3 m | The first tests could not separate the two rules from each other, both finished everything. They still do, and the networks fall to 0% at 4 m |
+| 2026-12-26 | Say in the README, site and post that this problem does not need machine learning | That is what the numbers show. There is no computer vision in this project at all, the car is given exact distances |
