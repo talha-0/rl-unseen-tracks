@@ -123,16 +123,16 @@ def s_corner(c, k):
 
 
 def s_crowd(c, k):
-    each = 105
+    each = 125
     j = min(k // each, len(Z.CROWD) - 2)
     u = Z.CROWD[1 + j]
-    x = min((k - j * each) * 270 / (each - 12), Z.CROWD_STEPS)
+    x = min((k - j * each) * 3.6, 270)      # a lap takes about 240, then hold the result
     head(c, "Then repeat", ["All 250 cars share one network, and every",
                             "crash and checkpoint adjusts it."])
     done, hit = moving_crowd(c, (30, 360, W - 30, 1360), Z.crowd(u), x)
     c.box(40, 1430, W - 40, 1650, D.CARD)
     c.text((80, 1475), "After %d updates" % u, "demi", 36, D.SOFT)
-    c.text((80, 1530), "%d of 250 finished a lap" % done, "heavy", 56)
+    c.text((80, 1530), "%d of 250 finished a lap" % done if done or x >= 270 else "%d of 250 still driving" % (250 - hit), "heavy", 56)
     note(c, "Replayed from the saved networks, sped up")
 
 
@@ -178,7 +178,7 @@ def s_results(c, k):
     note(c, "Toy simulation. Code, networks and results are in the repo.")
 
 
-SCENES = ((s_hook, 150), (s_network, 240), (s_score, 170), (s_corner, 260), (s_crowd, 325), (s_new, 290), (s_results, 330))
+SCENES = ((s_hook, 150), (s_network, 240), (s_score, 170), (s_corner, 260), (s_crowd, 375), (s_new, 290), (s_results, 330))
 THUMB = (s_new, 250)
 
 
