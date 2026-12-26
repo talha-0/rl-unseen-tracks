@@ -1,0 +1,587 @@
+{
+ "chosen": {
+  "threshold": 1.5,
+  "damping": 0,
+  "finished": 50,
+  "offset": 0.15730387622822903,
+  "changes": 43.59763131585019
+ },
+ "tuning": [
+  {
+   "threshold": 0.5,
+   "damping": 0,
+   "finished": 50,
+   "offset": 0.23133051259187187,
+   "changes": 73.15400030830892
+  },
+  {
+   "threshold": 0.5,
+   "damping": 0.5,
+   "finished": 50,
+   "offset": 0.2418129588731621,
+   "changes": 88.25351261519867
+  },
+  {
+   "threshold": 0.5,
+   "damping": 1,
+   "finished": 15,
+   "offset": 0.7289688144614104,
+   "changes": 84.20348058902276
+  },
+  {
+   "threshold": 0.5,
+   "damping": 2,
+   "finished": 0,
+   "offset": 1.156923004437684,
+   "changes": 79.71228329029879
+  },
+  {
+   "threshold": 0.5,
+   "damping": 3,
+   "finished": 0,
+   "offset": 1.1671488111361976,
+   "changes": 80.81854043392505
+  },
+  {
+   "threshold": 0.5,
+   "damping": 4,
+   "finished": 0,
+   "offset": 1.1532890557622464,
+   "changes": 83.10016787912703
+  },
+  {
+   "threshold": 1,
+   "damping": 0,
+   "finished": 50,
+   "offset": 0.25356151225273216,
+   "changes": 45.45945945945946
+  },
+  {
+   "threshold": 1,
+   "damping": 0.5,
+   "finished": 50,
+   "offset": 0.20710282795533116,
+   "changes": 73.43726235741445
+  },
+  {
+   "threshold": 1,
+   "damping": 1,
+   "finished": 22,
+   "offset": 0.5479555342032683,
+   "changes": 83.90364933319549
+  },
+  {
+   "threshold": 1,
+   "damping": 2,
+   "finished": 0,
+   "offset": 1.1483200516794554,
+   "changes": 78.9647577092511
+  },
+  {
+   "threshold": 1,
+   "damping": 3,
+   "finished": 0,
+   "offset": 1.171418312072513,
+   "changes": 79.78191731031349
+  },
+  {
+   "threshold": 1,
+   "damping": 4,
+   "finished": 0,
+   "offset": 1.1372961108815571,
+   "changes": 82.39166209544706
+  },
+  {
+   "threshold": 1.5,
+   "damping": 0,
+   "finished": 50,
+   "offset": 0.15730387622822903,
+   "changes": 43.59763131585019
+  },
+  {
+   "threshold": 1.5,
+   "damping": 0.5,
+   "finished": 50,
+   "offset": 0.22100341340639953,
+   "changes": 42.196620583717355
+  },
+  {
+   "threshold": 1.5,
+   "damping": 1,
+   "finished": 32,
+   "offset": 0.39988123039946755,
+   "changes": 74.26657862465805
+  },
+  {
+   "threshold": 1.5,
+   "damping": 2,
+   "finished": 0,
+   "offset": 1.1300802557266794,
+   "changes": 78.15761065131342
+  },
+  {
+   "threshold": 1.5,
+   "damping": 3,
+   "finished": 0,
+   "offset": 1.1501871639403396,
+   "changes": 78.30059387848333
+  },
+  {
+   "threshold": 1.5,
+   "damping": 4,
+   "finished": 0,
+   "offset": 1.0978729326870922,
+   "changes": 80.1006148686417
+  },
+  {
+   "threshold": 2,
+   "damping": 0,
+   "finished": 50,
+   "offset": 0.16529601624966409,
+   "changes": 42.69507895140273
+  },
+  {
+   "threshold": 2,
+   "damping": 0.5,
+   "finished": 50,
+   "offset": 0.19101810042703313,
+   "changes": 40.70613464042276
+  },
+  {
+   "threshold": 2,
+   "damping": 1,
+   "finished": 38,
+   "offset": 0.3186985088758476,
+   "changes": 47.42295430393199
+  },
+  {
+   "threshold": 2,
+   "damping": 2,
+   "finished": 0,
+   "offset": 1.0579157272756163,
+   "changes": 76.43484132343012
+  },
+  {
+   "threshold": 2,
+   "damping": 3,
+   "finished": 0,
+   "offset": 1.175372474604522,
+   "changes": 77.42234585071859
+  },
+  {
+   "threshold": 2,
+   "damping": 4,
+   "finished": 0,
+   "offset": 1.083633316419207,
+   "changes": 79.03316469926925
+  },
+  {
+   "threshold": 3,
+   "damping": 0,
+   "finished": 50,
+   "offset": 0.34921705248349033,
+   "changes": 41.49633923123856
+  },
+  {
+   "threshold": 3,
+   "damping": 0.5,
+   "finished": 50,
+   "offset": 0.35648426352512536,
+   "changes": 39.00159562343287
+  },
+  {
+   "threshold": 3,
+   "damping": 1,
+   "finished": 49,
+   "offset": 0.33166017823089183,
+   "changes": 40.63909487042275
+  },
+  {
+   "threshold": 3,
+   "damping": 2,
+   "finished": 2,
+   "offset": 0.7965060269089161,
+   "changes": 62.821158690176325
+  },
+  {
+   "threshold": 3,
+   "damping": 3,
+   "finished": 0,
+   "offset": 1.1047839806576227,
+   "changes": 71.91780821917808
+  },
+  {
+   "threshold": 3,
+   "damping": 4,
+   "finished": 0,
+   "offset": 1.072501927692516,
+   "changes": 74.98619547211486
+  },
+  {
+   "threshold": 4,
+   "damping": 0,
+   "finished": 50,
+   "offset": 0.5858588409903048,
+   "changes": 40.308487197021506
+  },
+  {
+   "threshold": 4,
+   "damping": 0.5,
+   "finished": 50,
+   "offset": 0.6277100910303344,
+   "changes": 38.20886506078683
+  },
+  {
+   "threshold": 4,
+   "damping": 1,
+   "finished": 41,
+   "offset": 0.5977151166741296,
+   "changes": 39.76381273724167
+  },
+  {
+   "threshold": 4,
+   "damping": 2,
+   "finished": 19,
+   "offset": 0.525753885762096,
+   "changes": 44.370287974292424
+  },
+  {
+   "threshold": 4,
+   "damping": 3,
+   "finished": 0,
+   "offset": 1.0565472054513945,
+   "changes": 63.04945054945055
+  },
+  {
+   "threshold": 4,
+   "damping": 4,
+   "finished": 0,
+   "offset": 1.0979817553055184,
+   "changes": 71.24668435013263
+  },
+  {
+   "threshold": 6,
+   "damping": 0,
+   "finished": 50,
+   "offset": 1.0565523856307912,
+   "changes": 37.73242630385487
+  },
+  {
+   "threshold": 6,
+   "damping": 0.5,
+   "finished": 50,
+   "offset": 1.0880969467649302,
+   "changes": 36.70752801383771
+  },
+  {
+   "threshold": 6,
+   "damping": 1,
+   "finished": 32,
+   "offset": 1.0985275469210776,
+   "changes": 37.64293618590926
+  },
+  {
+   "threshold": 6,
+   "damping": 2,
+   "finished": 15,
+   "offset": 0.9219567843274719,
+   "changes": 40.27758878759015
+  },
+  {
+   "threshold": 6,
+   "damping": 3,
+   "finished": 10,
+   "offset": 0.8236101783229273,
+   "changes": 42.34428289355591
+  },
+  {
+   "threshold": 6,
+   "damping": 4,
+   "finished": 0,
+   "offset": 1.056854599591738,
+   "changes": 56.12934362934363
+  }
+ ],
+ "results": {
+  "1": {
+   "width 8 noise 0": {
+    "finished": 2763,
+    "laps": 3000,
+    "offset": 1.4380995312276548,
+    "steering_changes_per_100m": 53.87830910041418
+   },
+   "width 7 noise 0": {
+    "finished": 2661,
+    "laps": 3000,
+    "offset": 1.4421490239592387,
+    "steering_changes_per_100m": 53.79262311351518
+   },
+   "width 6 noise 0": {
+    "finished": 1895,
+    "laps": 3000,
+    "offset": 1.4190324397136265,
+    "steering_changes_per_100m": 53.06879417804089
+   },
+   "width 5 noise 0": {
+    "finished": 311,
+    "laps": 3000,
+    "offset": 1.039500632682557,
+    "steering_changes_per_100m": 42.719724345503344
+   },
+   "width 4 noise 0": {
+    "finished": 1,
+    "laps": 3000,
+    "offset": 0.5865592671918882,
+    "steering_changes_per_100m": 23.72085767150829
+   },
+   "width 8 noise 0.5": {
+    "finished": 2759,
+    "laps": 3000,
+    "offset": 1.4138042048503654,
+    "steering_changes_per_100m": 54.76752180455466
+   },
+   "width 8 noise 1": {
+    "finished": 2743,
+    "laps": 3000,
+    "offset": 1.3781910598501266,
+    "steering_changes_per_100m": 55.20781405212132
+   },
+   "width 8 noise 2": {
+    "finished": 2601,
+    "laps": 3000,
+    "offset": 1.312037926431382,
+    "steering_changes_per_100m": 55.10290279190487
+   },
+   "width 8 noise 3": {
+    "finished": 2005,
+    "laps": 3000,
+    "offset": 1.2660660271322668,
+    "steering_changes_per_100m": 54.22202145950103
+   }
+  },
+  "5": {
+   "width 8 noise 0": {
+    "finished": 3000,
+    "laps": 3000,
+    "offset": 1.531165430837443,
+    "steering_changes_per_100m": 56.70798228408416
+   },
+   "width 7 noise 0": {
+    "finished": 2997,
+    "laps": 3000,
+    "offset": 1.554958116084939,
+    "steering_changes_per_100m": 56.56950184370635
+   },
+   "width 6 noise 0": {
+    "finished": 2028,
+    "laps": 3000,
+    "offset": 1.5553070720220548,
+    "steering_changes_per_100m": 55.97871756210729
+   },
+   "width 5 noise 0": {
+    "finished": 202,
+    "laps": 3000,
+    "offset": 1.0669176842572652,
+    "steering_changes_per_100m": 42.02309145141482
+   },
+   "width 4 noise 0": {
+    "finished": 0,
+    "laps": 3000,
+    "offset": 0.5837834094883237,
+    "steering_changes_per_100m": 20.78248760787375
+   },
+   "width 8 noise 0.5": {
+    "finished": 3000,
+    "laps": 3000,
+    "offset": 1.504276571881305,
+    "steering_changes_per_100m": 57.92540529743788
+   },
+   "width 8 noise 1": {
+    "finished": 2999,
+    "laps": 3000,
+    "offset": 1.4654566540092344,
+    "steering_changes_per_100m": 58.469553493308005
+   },
+   "width 8 noise 2": {
+    "finished": 2842,
+    "laps": 3000,
+    "offset": 1.386655857104699,
+    "steering_changes_per_100m": 58.057901984037144
+   },
+   "width 8 noise 3": {
+    "finished": 2164,
+    "laps": 3000,
+    "offset": 1.3338797833371039,
+    "steering_changes_per_100m": 56.73808122175774
+   }
+  },
+  "50": {
+   "width 8 noise 0": {
+    "finished": 3000,
+    "laps": 3000,
+    "offset": 1.6663453341169256,
+    "steering_changes_per_100m": 53.309231736630196
+   },
+   "width 7 noise 0": {
+    "finished": 2988,
+    "laps": 3000,
+    "offset": 1.6861910419365196,
+    "steering_changes_per_100m": 53.49822394538631
+   },
+   "width 6 noise 0": {
+    "finished": 1283,
+    "laps": 3000,
+    "offset": 1.6306157232887715,
+    "steering_changes_per_100m": 52.00246473640956
+   },
+   "width 5 noise 0": {
+    "finished": 53,
+    "laps": 3000,
+    "offset": 0.997096221362633,
+    "steering_changes_per_100m": 35.82434626881643
+   },
+   "width 4 noise 0": {
+    "finished": 0,
+    "laps": 3000,
+    "offset": 0.5733439068572196,
+    "steering_changes_per_100m": 18.03681429022453
+   },
+   "width 8 noise 0.5": {
+    "finished": 3000,
+    "laps": 3000,
+    "offset": 1.6400325013147956,
+    "steering_changes_per_100m": 56.40154457434123
+   },
+   "width 8 noise 1": {
+    "finished": 2996,
+    "laps": 3000,
+    "offset": 1.6008163797018768,
+    "steering_changes_per_100m": 58.563417179664995
+   },
+   "width 8 noise 2": {
+    "finished": 2763,
+    "laps": 3000,
+    "offset": 1.5203940653930528,
+    "steering_changes_per_100m": 59.06665178954285
+   },
+   "width 8 noise 3": {
+    "finished": 1835,
+    "laps": 3000,
+    "offset": 1.4547897637978455,
+    "steering_changes_per_100m": 57.716758625831936
+   }
+  },
+  "rule": {
+   "width 8 noise 0": {
+    "finished": 100,
+    "laps": 100,
+    "offset": 0.3516394410628231,
+    "steering_changes_per_100m": 41.368590727663495
+   },
+   "width 7 noise 0": {
+    "finished": 100,
+    "laps": 100,
+    "offset": 0.4301732076954021,
+    "steering_changes_per_100m": 41.46872374551287
+   },
+   "width 6 noise 0": {
+    "finished": 100,
+    "laps": 100,
+    "offset": 0.514635614132288,
+    "steering_changes_per_100m": 41.535477983116586
+   },
+   "width 5 noise 0": {
+    "finished": 100,
+    "laps": 100,
+    "offset": 0.5979327533728029,
+    "steering_changes_per_100m": 41.123442293852506
+   },
+   "width 4 noise 0": {
+    "finished": 100,
+    "laps": 100,
+    "offset": 0.6720970449269192,
+    "steering_changes_per_100m": 40.31022379892063
+   },
+   "width 8 noise 0.5": {
+    "finished": 3000,
+    "laps": 3000,
+    "offset": 0.271235875570755,
+    "steering_changes_per_100m": 41.67030858724577
+   },
+   "width 8 noise 1": {
+    "finished": 3000,
+    "laps": 3000,
+    "offset": 0.22135466577465893,
+    "steering_changes_per_100m": 42.8508702939114
+   },
+   "width 8 noise 2": {
+    "finished": 3000,
+    "laps": 3000,
+    "offset": 0.28997977148431237,
+    "steering_changes_per_100m": 59.118576576085154
+   },
+   "width 8 noise 3": {
+    "finished": 3000,
+    "laps": 3000,
+    "offset": 0.3951438337578719,
+    "steering_changes_per_100m": 65.42692763507894
+   }
+  },
+  "middle": {
+   "width 8 noise 0": {
+    "finished": 100,
+    "laps": 100,
+    "offset": 0.1533941545097825,
+    "steering_changes_per_100m": 43.45873974299427
+   },
+   "width 7 noise 0": {
+    "finished": 100,
+    "laps": 100,
+    "offset": 0.10074819037483124,
+    "steering_changes_per_100m": 43.704474505723205
+   },
+   "width 6 noise 0": {
+    "finished": 100,
+    "laps": 100,
+    "offset": 0.12149763907496351,
+    "steering_changes_per_100m": 43.87022461124976
+   },
+   "width 5 noise 0": {
+    "finished": 100,
+    "laps": 100,
+    "offset": 0.18831047527996872,
+    "steering_changes_per_100m": 43.70072713356296
+   },
+   "width 4 noise 0": {
+    "finished": 100,
+    "laps": 100,
+    "offset": 0.2559965018501025,
+    "steering_changes_per_100m": 43.23983972524327
+   },
+   "width 8 noise 0.5": {
+    "finished": 3000,
+    "laps": 3000,
+    "offset": 0.19349234731476767,
+    "steering_changes_per_100m": 49.99813411004671
+   },
+   "width 8 noise 1": {
+    "finished": 3000,
+    "laps": 3000,
+    "offset": 0.21973115494606404,
+    "steering_changes_per_100m": 64.77495098332696
+   },
+   "width 8 noise 2": {
+    "finished": 3000,
+    "laps": 3000,
+    "offset": 0.30740048123324965,
+    "steering_changes_per_100m": 68.52113684119317
+   },
+   "width 8 noise 3": {
+    "finished": 3000,
+    "laps": 3000,
+    "offset": 0.4186616440427339,
+    "steering_changes_per_100m": 65.67091854603795
+   }
+  }
+ }
+}
