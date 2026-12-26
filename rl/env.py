@@ -1,5 +1,6 @@
 """Many cars driving at once. Each car only ever sees three distances."""
 import numpy as np
+from numba import njit
 
 SPEED = 10.0        # m/s, never changes
 DT = 0.1            # s, so one decision every metre
@@ -12,23 +13,46 @@ LEFT, STRAIGHT, RIGHT = 0, 1, 2
 STEER = np.array([TURN, 0.0, -TURN])
 
 
+@njit(cache=True)
 def ray_distances(pos, angle, a, b):
     """Distance from each car along each ray to the nearest wall.
 
-    pos (n, 2), angle (n, rays), wall segments a to b (n, segments, 2)."""
-    e = b - a
-    w = a - pos[:, None]
-    ew = w[..., 0] * e[..., 1] - w[..., 1] * e[..., 0]
-    out = np.empty(angle.shape)
-    for r in range(angle.shape[1]):
-        dx, dy = np.cos(angle[:, r])[:, None], np.sin(angle[:, r])[:, None]
-        den = dx * e[..., 1] - dy * e[..., 0]
-        den = np.where(np.abs(den) < 1e-12, 1e-12, den)
-        t = ew / den                                          # along the ray
-        u = (w[..., 0] * dy - w[..., 1] * dx) / den           # along the wall piece
-        hit = (t >= 0) & (u >= 0) & (u <= 1)
-        out[:, r] = np.where(hit, t, SENSOR_MAX).min(axis=1)
-    return np.minimum(out, SENSOR_MAX)
+    pos (n, 2), angle (n, rays), wall pieces from a to b (n, pieces, 2)."""
+    n, rays = angle.shape
+    out = np.full((n, rays), SENSOR_MAX)
+    for i in range(n):
+        x, y = pos[i]
+        for r in range(rays):
+            dx, dy = np.cos(angle[i, r]), np.sin(angle[i, r])
+            best = SENSOR_MAX
+            for k in range(a.shape[1]):
+                ax, ay = a[i, k, 0] - x, a[i, k, 1] - y
+                ex, ey = b[i, k, 0] - a[i, k, 0], b[i, k, 1] - a[i, k, 1]
+                den = dx * ey - dy * ex
+                if den == 0:
+                    continue
+                t = (ax * ey - ay * ex) / den        # metres along the ray
+                if t < 0 or t >= best:
+                    continue
+                u = (ax * dy - ay * dx) / den        # position along the wall piece
+                if 0 <= u <= 1:
+                    best = t
+            out[i, r] = best
+    return out
+
+
+@njit(cache=True)
+def nearest_point(pos, center, track_of):
+    """Index of the closest centre line point for each car."""
+    out = np.empty(len(pos), np.int64)
+    for i in range(len(pos)):
+        c = center[track_of[i]]
+        best = np.inf
+        for k in range(len(c)):
+            d = (pos[i, 0] - c[k, 0]) ** 2 + (pos[i, 1] - c[k, 1]) ** 2
+            if d < best:
+                best, out[i] = d, k
+    return out
 
 
 class Cars:
@@ -65,8 +89,7 @@ class Cars:
         self.passed[who] = 0
 
     def nearest(self):
-        d = self.pos[:, None] - self.center[self.track_of]
-        return (d ** 2).sum(axis=2).argmin(axis=1)
+        return nearest_point(self.pos, self.center, self.track_of)
 
     def sense(self):
         return ray_distances(self.pos, self.heading[:, None] + SENSOR_ANGLES, self.wall_a, self.wall_b)
