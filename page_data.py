@@ -15,7 +15,7 @@ def page_data():
         nets[str(k)] = dict(w1=w1, b1=b1, w2=w2, b2=b2)
     meta = Z.SUMMARY["meta"]
     return dict(tracks=[dict(id=i, center=[[round(float(v), 7) for v in p] for p in make_track(i).center]) for i in TRACKS],
-                nets=nets, car=meta["car"], threshold=meta["rule"]["threshold"])
+                nets=nets, car=meta["car"], track=meta["track"], threshold=meta["rule"]["threshold"])
 
 
 if __name__ == "__main__":
