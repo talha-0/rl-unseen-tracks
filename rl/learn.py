@@ -13,10 +13,10 @@ from .track import make_track
 class Config:
     cars: int = 250
     steps: int = 200        # decisions per car between updates
-    updates: int = 200
-    gamma: float = 0.97     # how much later points count
-    lr: float = 0.01
-    entropy: float = 0.0    # bonus for staying random
+    updates: int = 150
+    gamma: float = 0.95     # how much later points count
+    lr: float = 0.03
+    entropy: float = 0.01   # bonus for staying random
     hidden: int = 16
     tail: int = 100         # a return needs this many later decisions, or a crash
 

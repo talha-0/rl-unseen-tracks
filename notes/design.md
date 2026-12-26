@@ -36,7 +36,7 @@ It is a portfolio piece: a short vertical video, a public repo, and a page where
 
 ## Experiment
 
-- Train on 1, 5 or 50 tracks. 10 training seeds each. Every seed gets its own tracks, and its 1-track set is inside its 5-track set, which is inside its 50-track set.
+- Train on 1, 5 or 50 tracks. 30 training seeds each (raised from 10 before any test run, see the decision log). Every seed gets its own tracks, and its 1-track set is inside its 5-track set, which is inside its 50-track set.
 - Every run gets the same number of car decisions. A car that crashes goes back to the start line of its track.
 - Test: one lap from the start line, taking the most likely action. Sampled actions are reported too.
 - Test sets: the car's own training tracks, 100 unseen tracks, the same 100 mirrored (so mostly right turns), and the same 100 narrowed from 8 m to 6 m.
