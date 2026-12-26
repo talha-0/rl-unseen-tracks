@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# credentials never belong in this repo
+client_secret*.json
+*.pem
+.env
+# large files that the scripts regenerate
+results/capture/
+media/frames/
+# post drafts stay local until they are final
+drafts/
