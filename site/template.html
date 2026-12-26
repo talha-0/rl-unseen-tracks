@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did the car learn to drive, or learn one track?</title>
+<meta name="description" content="A small neural network learns to steer by trial and error, then gets tested on tracks it has never seen. Video, live demo, measured results and code.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<meta property="og:title" content="Did the car learn to drive, or learn one track?">
+<meta property="og:description" content="Reinforcement learning at toy scale, tested on tracks the car has never seen. Video, live demo, measured results and code.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{SITE}}">
+<meta property="og:image" content="{{SITE}}preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{SITE}}preview.png">
+<style>
+  :root { --paper:#f4efe6; --ink:#18222a; --soft:#3c464c; --muted:#6a6e6c; --crash:#e2542c; --good:#0a8c84; --gold:#d69e14; --line:rgba(24,34,42,.16); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:18px/1.55 "Avenir Next",Avenir,"Segoe UI",Helvetica,Arial,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:56px 22px 80px; }
+  h1 { font-size:clamp(34px,7vw,54px); line-height:1.05; margin:0 0 14px; font-weight:800; letter-spacing:-.01em; }
+  h2 { font-size:26px; margin:56px 0 10px; font-weight:800; }
+  p { margin:0 0 16px; color:var(--soft); }
+  .lede { font-size:21px; color:var(--ink); }
+  a { color:#08766f; }
+  code, pre { font-family:Menlo,Consolas,"DejaVu Sans Mono",monospace; }
+  pre { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; overflow-x:auto; font-size:14px; line-height:1.65; }
+  .links { display:flex; gap:12px; flex-wrap:wrap; margin:22px 0 26px; }
+  .btn { padding:10px 18px; border-radius:999px; background:var(--ink); color:var(--paper); text-decoration:none; font-weight:600; font-size:16px; border:2px solid var(--ink); }
+  .btn.alt { background:transparent; color:var(--ink); }
+  video { width:100%; max-width:400px; display:block; margin:0 auto; border-radius:18px; border:1px solid var(--line); }
+  .demo { background:#fff; border:1px solid var(--line); border-radius:22px; padding:18px; }
+  canvas { width:100%; display:block; border-radius:14px; background:var(--paper); }
+  .row { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; margin:12px 0 0; font-size:15px; }
+  .row button { font:inherit; font-weight:600; padding:8px 14px; min-height:40px; border-radius:999px; border:2px solid var(--ink); background:#fff; color:var(--ink); cursor:pointer; }
+  .row button[aria-pressed=true] { background:var(--ink); color:#fff; }
+  .row label { display:flex; gap:6px; align-items:center; min-height:40px; padding:0 6px; }
+  #stat { text-align:center; min-height:58px; margin-top:10px; font-size:16px; color:var(--soft); }
+  .note { font-size:15px; color:var(--muted); }
+  .figs { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+  .figs img { width:100%; height:auto; border-radius:14px; border:1px solid var(--line); display:block; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:16px; margin:8px 0 10px; }
+  th { text-align:left; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:8px 10px 8px 0; }
+  td { padding:11px 10px 11px 0; border-top:1px solid var(--line); }
+  td.n, th.n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  footer { margin-top:64px; font-size:15px; color:var(--muted); border-top:1px solid var(--line); padding-top:18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Did the car learn to drive, or learn one track?</h1>
+  <p class="lede">A small neural network learns to steer by trial and error. It sees three distances, gets a point
+  for each checkpoint and loses five for hitting a wall. I trained {{NETS}} of them, then put them on tracks they had never seen.</p>
+  <div class="links">
+    <a class="btn" href="#live">Drive it live</a>
+    <a class="btn alt" href="#results">Results</a>
+    <a class="btn alt" href="{{REPO}}">Code on GitHub</a>
+  </div>
+  <video controls playsinline preload="metadata" poster="thumbnail.png" src="rl_unseen_tracks.mp4"></video>
+  <p class="note" style="text-align:center;margin-top:10px">Drawn from the saved networks and results. No sound.</p>
+
+  <h2 id="live">Drive it live</h2>
+  <div class="demo">
+    <canvas id="cv" width="1200" height="1000" role="img" aria-label="Top view of a track with the car and its three distance sensors"></canvas>
+    <div class="row" id="who"></div>
+    <div class="row" id="tracks"></div>
+    <div class="row"><label><input type="checkbox" id="mirror"> mirrored</label><label><input type="checkbox" id="narrow"> 6 m wide</label></div>
+    <div id="stat" aria-live="polite"></div>
+  </div>
+  <p class="note">These are the saved weights of training seed {{SHOW}}, running in your browser. The one-track network here is
+  1 of 3 in {{SEEDS}} that never learned right turns, picked because it shows the problem. Most one-track networks did fine.
+  Try it on its own track first, then on a new one.</p>
+
+  <h2 id="results">What the test showed</h2>
+  <p>{{SEEDS}} networks for each row, each trained on its own tracks, all with the same amount of driving ({{DECISIONS}} million decisions).
+  Then 100 new tracks, the same 100 mirrored, and the same 100 narrowed from 8 m to 6 m.</p>
+  <div class="scroll"><table>
+    <tr><th>Driver</th><th class="n">New tracks</th><th class="n">Mirrored</th><th class="n">Narrower</th></tr>
+{{ROWS}}
+  </table></div>
+  <p class="note">Share of laps finished without touching a wall, taking the network's most likely action.</p>
+{{FINDINGS}}
+
+  <h2>What it is made of</h2>
+  <div class="figs">
+{{FIGS}}
+  </div>
+
+  <h2>The code that learns</h2>
+  <pre>{{CODE}}</pre>
+  <p><code>points</code> holds what each decision earned afterwards. Decisions followed by more points than average become more
+  likely, the others less likely. That is the whole method, known as REINFORCE or policy gradient.</p>
+
+  <h2>Why test on new tracks</h2>
+  <p>In "Quantifying Generalization in Reinforcement Learning", Cobbe and colleagues at OpenAI point out that it is common in
+  reinforcement learning to train and test in the same environments, which says little about how well an agent generalizes.
+  They built a game with generated levels, kept some levels aside for testing, and found that agents overfit to surprisingly
+  large training sets (<a href="https://arxiv.org/abs/1812.02341">arXiv:1812.02341</a>). This is the same question at toy scale.</p>
+
+  <h2>Limits</h2>
+  <p>This is a toy simulation. The car is a point with a constant speed, the sensors are exact, and all tracks come from one
+  generator. The simple rule shows the task does not need learning at all. The reasons given for the failures come from
+  looking at the networks after the test, so they are explanations and not a second experiment.</p>
+  <p>Every decision along the way, with the reason, is in the <a href="{{REPO}}/blob/main/notes/decisions.md">decision log</a>.</p>
+
+  <footer>Built by Talha. The code, the saved networks and the scripts behind every number are in the <a href="{{REPO}}">repository</a>.</footer>
+</main>
+<script>
+{{CAR_JS}}
+</script>
+<script>
+const D = {{DATA}};
+const C = D.car, cv = document.getElementById("cv"), g = cv.getContext("2d");
+const DRIVERS = [["1", "Trained on 1 track"], ["5", "Trained on 5"], ["50", "Trained on 50"], ["rule", "Fixed rule"]];
+const COL = ["#0a8c84", "#d69e14", "#3460aa"], NAMES = ["left", "straight", "right"];
+let who = "1", ti = 0, t, car, d, p, view, endAt = 0;
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function reset() {
+  t = buildTrack(D.tracks[ti].center, document.getElementById("narrow").checked ? 6 : 8, document.getElementById("mirror").checked);
+  car = newCar(t); look();
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const q of t.left.concat(t.right)) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+  const s = Math.min(cv.width / (x1 - x0 + 10), cv.height / (y1 - y0 + 10));
+  view = { s, x: q => cv.width / 2 + (q - (x0 + x1) / 2) * s, y: q => cv.height / 2 - (q - (y0 + y1) / 2) * s };
+}
+function look() { d = sense(t, car, C); p = who === "rule" ? null : think(D.nets[who], d, C); }
+function choice() { return p ? p.indexOf(Math.max(...p)) : rule(d, D.threshold); }
+function tick() { step(t, car, choice(), C); if (car.state === "driving") look(); else endAt = performance.now(); }
+function path(pts, close) { g.beginPath(); pts.forEach((q, i) => g[i ? "lineTo" : "moveTo"](view.x(q[0]), view.y(q[1]))); if (close) g.closePath(); }
+function draw() {
+  g.fillStyle = "#f4efe6"; g.fillRect(0, 0, cv.width, cv.height);
+  g.beginPath();
+  for (const w of [t.left, t.right]) { w.forEach((q, i) => g[i ? "lineTo" : "moveTo"](view.x(q[0]), view.y(q[1]))); g.closePath(); }
+  g.fillStyle = "#46525a"; g.fill("evenodd");
+  g.strokeStyle = "#18222a"; g.lineWidth = 5; for (const w of [t.left, t.right]) { path(w, true); g.stroke(); }
+  path([t.left[0], t.right[0]]); g.strokeStyle = "#fff"; g.lineWidth = 9; g.setLineDash([9, 9]); g.stroke(); g.setLineDash([]);
+  const bad = car.state === "crashed", col = bad ? "#e2542c" : "#0a8c84";
+  path(car.trail); g.strokeStyle = bad ? "#e2542c" : "#5cc4bb"; g.lineWidth = 5; g.stroke();
+  if (car.state === "driving") [Math.PI / 4, 0, -Math.PI / 4].forEach((a, i) => {
+    const e = [car.x + d[i] * Math.cos(car.h + a), car.y + d[i] * Math.sin(car.h + a)];
+    path([[car.x, car.y], e]); g.strokeStyle = COL[i]; g.lineWidth = 5; g.stroke();
+    g.beginPath(); g.arc(view.x(e[0]), view.y(e[1]), 9, 0, 7); g.fillStyle = COL[i]; g.fill();
+  });
+  g.save(); g.translate(view.x(car.x), view.y(car.y)); g.rotate(-car.h); const s = view.s * 1.5;
+  g.fillStyle = col; g.strokeStyle = "#fff"; g.lineWidth = 3; g.beginPath(); g.rect(-1.3 * s, -.72 * s, 2.6 * s, 1.44 * s); g.fill(); g.stroke(); g.restore();
+  const share = Math.max(0, Math.min(100, Math.floor(100 * car.progress / t.length)));
+  let s1 = "sees " + d.map((v, i) => ["left", "ahead", "right"][i] + " " + v.toFixed(1) + " m").join(", ");
+  let s2 = p ? "chances: " + p.map((v, i) => NAMES[i] + " " + Math.round(100 * v) + "%").join(", ") : "rule says: " + NAMES[choice()];
+  document.getElementById("stat").innerHTML = car.state === "driving" ? s1 + "<br>" + s2 :
+    "<b style='color:" + col + "'>" + (bad ? "Hit the wall after " + share + "% of the lap" : "Finished the lap") + "</b>";
+}
+function buttons(id, items, get, set) {
+  const box = document.getElementById(id), all = items.map(([v, label]) => {
+    const b = document.createElement("button"); b.textContent = label; b.onclick = () => { set(v); reset(); paint(); }; box.append(b); return [v, b]; });
+  const paint = () => all.forEach(([v, b]) => b.setAttribute("aria-pressed", v === get())); paint();
+}
+buttons("who", DRIVERS, () => who, v => who = v);
+buttons("tracks", D.tracks.map((q, i) => [i, i ? "New track " + i : "One it trained on"]), () => ti, v => ti = v);
+for (const id of ["mirror", "narrow"]) document.getElementById(id).onchange = reset;
+let acc = 0, prev = performance.now();
+function frame(now) {
+  acc += Math.min(.1, (now - prev) / 1000) * (still ? 1 : 2); prev = now;
+  while (acc >= C.dt) { acc -= C.dt; if (car.state === "driving") tick(); }
+  if (car.state !== "driving" && now - endAt > 2500) reset();
+  draw(); requestAnimationFrame(frame);
+}
+reset(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>
