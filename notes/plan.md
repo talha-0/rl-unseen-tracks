@@ -28,4 +28,4 @@ Stack: Python 3.9+, numpy (simulator), PyTorch (network), Pillow and ffmpeg (vis
 - [x] 6. `render_figures.py`: sensors, network, checkpoints, one corner rewound, learning curves, results.
 - [x] 7. `render_video.py`: vertical video and thumbnail from the saved runs.
 - [x] 8. `build_site.py`: page with the video, results and the trained car driving in the browser. Compare the browser and Python runs.
-- [ ] 9. README, final decision log, post draft with every number traced to a results file.
+- [x] 9. README, final decision log, post draft with every number traced to a results file.

@@ -22,3 +22,7 @@ What was decided, when, and why. Newest at the bottom.
 | 2026-12-26 | Report the narrow road result even though it goes against the expected story | 50-track networks finished 42.8% of narrow laps, 1-track networks 63.2%. The gap between them is uncertain (95% interval -43 to +3 laps of 100), so the claim is only that more tracks did not fix it |
 | 2026-12-26 | Say plainly that the fixed rule finished every lap | "Turn to the side with more room" got 300 of 300. For this toy task learning was not needed, the point is what the learning did and did not pick up |
 | 2026-12-26 | Use network 6 in the visuals | Clearest case of the failure. The visuals say it is one of 3 such networks out of 30, not the typical one |
+| 2026-12-26 | Show lap counts instead of "100.0%" in the pictures | 2,999 of 3,000 rounds to 100.0%, which would hide a miss |
+| 2026-12-26 | Show the finished count on screen for longer in the crowd scene | The first version showed 0 almost the whole time, which was misleading |
+| 2026-12-26 | Test the browser car against the Python car | 96 laps, same outcome and same number of steps on each |
+| 2026-12-26 | Compile the sensor code | About 4 times faster training with the same results, which made 30 seeds practical |
