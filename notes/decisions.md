@@ -16,3 +16,9 @@ What was decided, when, and why. Newest at the bottom.
 | 2026-12-26 | Keep a small entropy bonus | Without it, one of three 1-track tuning runs finished 0 of 50 validation laps |
 | 2026-12-26 | Stay at 150 updates | Doubling to 300 did not help the 1-track runs on validation tracks (91% of laps against 92%) |
 | 2026-12-26 | 30 training seeds instead of 10 | On validation tracks 5 of 6 one-track runs were perfect and 1 finished about half. A failure that rare needs more runs to measure. Changed before the test tracks were used |
+| 2026-12-26 | Results came in: 1-track networks finished 92.1% of unseen laps, 5-track and 50-track networks 100% | 26 of 30 one-track networks were perfect, so one track is usually enough here. The failures are concentrated in 4 networks. Reported that way |
+| 2026-12-26 | Separate "did not learn" from "did not transfer" | Network 0 could not finish its own track. Networks 6, 18 and 27 finished theirs and then failed all 100 mirrored tracks |
+| 2026-12-26 | Look for causes after the test (`analyze.py`) and label it as explanation | Network 6 never turned right on its own lap. This was found after seeing results, so it is not a second test |
+| 2026-12-26 | Report the narrow road result even though it goes against the expected story | 50-track networks finished 42.8% of narrow laps, 1-track networks 63.2%. The gap between them is uncertain (95% interval -43 to +3 laps of 100), so the claim is only that more tracks did not fix it |
+| 2026-12-26 | Say plainly that the fixed rule finished every lap | "Turn to the side with more room" got 300 of 300. For this toy task learning was not needed, the point is what the learning did and did not pick up |
+| 2026-12-26 | Use network 6 in the visuals | Clearest case of the failure. The visuals say it is one of 3 such networks out of 30, not the typical one |
